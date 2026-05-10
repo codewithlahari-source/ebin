@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BatteryLoop · Admin Console</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="logo-bubble">🛡️</span>
+      <strong>BatteryLoop Admin</strong>
+      <span class="live-pill"><span class="live-dot"></span> LIVE</span>
+    </div>
+    <div class="topbar-right">
+      <button id="themeToggle" class="icon-btn" title="Toggle theme">🌙</button>
+      <button id="refreshBtn" class="btn btn-ghost btn-sm" title="Refresh data">↻</button>
+      <a href="/dashboard.html" class="btn btn-ghost btn-sm">User View</a>
+      <button id="logoutBtn" class="btn btn-ghost btn-sm">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="gate" class="card center" style="padding:40px;">
+      <div style="font-size:42px;">🛡️</div>
+      <h2>Checking admin access…</h2>
+      <div id="gateMsg" class="muted">Verifying your account.</div>
+    </div>
+
+    <div id="panel" class="hidden">
+      <!-- Alerts -->
+      <section id="alertsBox"></section>
+
+      <!-- Hero stat strip -->
+      <section class="stats-grid">
+        <div class="stat"><p class="card-label">👥 Users</p><h2 id="sUsers">0</h2></div>
+        <div class="stat"><p class="card-label">🔋 Batteries</p><h2 id="sBatteries">0</h2></div>
+        <div class="stat"><p class="card-label">⭐ Points Issued</p><h2 id="sPointsIssued">0</h2></div>
+        <div class="stat"><p class="card-label">💸 Points Spent</p><h2 id="sPointsSpent">0</h2></div>
+        <div class="stat"><p class="card-label">📦 Deposits</p><h2><span id="sVerified">0</span><span class="muted small"> ✓ / </span><span id="sPending">0</span> ⏳</h2></div>
+        <div class="stat"><p class="card-label">🎁 Redemptions</p><h2 id="sRedemptions">0</h2></div>
+        <div class="stat"><p class="card-label">📡 Sensor Pings</p><h2 id="sSensor">0</h2></div>
+        <div class="stat"><p class="card-label">🗑️ Active Bins</p><h2 id="sBins">0</h2></div>
+      </section>
+
+      <!-- Bin levels -->
+      <section class="card">
+        <div class="row-between">
+          <h3>🗑️ Smart Bin Levels</h3>
+          <span class="muted small" id="binCapHint">Capacity: 50 batteries each</span>
+        </div>
+        <div id="binsGrid" class="bins-grid">
+          <p class="muted center">No bins yet. Submit a deposit to register one.</p>
+        </div>
+      </section>
+
+      <!-- Charts -->
+      <section class="grid-2">
+        <div class="card">
+          <h3>📈 Last 7 Days</h3>
+          <canvas id="trendChart" height="160"></canvas>
+        </div>
+        <div class="card">
+          <h3>🏆 Top Users</h3>
+          <ol id="leaderboard" class="leaderboard"></ol>
+        </div>
+      </section>
+
+      <!-- Activity feed -->
+      <section class="card">
+        <div class="row-between">
+          <h3>⚡ Live Activity</h3>
+          <span class="muted small">Auto-refresh every 5s</span>
+        </div>
+        <ul id="activityFeed" class="activity"></ul>
+      </section>
+
+      <!-- Tables -->
+      <div class="card">
+        <div class="admin-tabs">
+          <button class="atab active" data-tab="users">Users</button>
+          <button class="atab" data-tab="deposits">Deposits</button>
+          <button class="atab" data-tab="redemptions">Redemptions</button>
+          <button class="atab" data-tab="sensors">Sensor Logs</button>
+        </div>
+
+        <div id="users" class="apanel active">
+          <div class="table-wrap"><table>
+            <thead><tr><th>Name</th><th>Email / Phone</th><th>Points</th><th>UID</th><th>Joined</th></tr></thead>
+            <tbody id="usersBody"></tbody>
+          </table></div>
+        </div>
+        <div id="deposits" class="apanel">
+          <div class="table-wrap"><table>
+            <thead><tr><th>Time</th><th>User</th><th>Bin</th><th>Claim</th><th>Detect</th><th>Pts</th><th>Code</th><th>Status</th></tr></thead>
+            <tbody id="depositsBody"></tbody>
+          </table></div>
+        </div>
+        <div id="redemptions" class="apanel">
+          <div class="table-wrap"><table>
+            <thead><tr><th>Time</th><th>User</th><th>Reward</th><th>Cost</th><th>Code</th><th>Status</th><th></th></tr></thead>
+            <tbody id="redemptionsBody"></tbody>
+          </table></div>
+        </div>
+        <div id="sensors" class="apanel">
+          <div class="table-wrap"><table>
+            <thead><tr><th>Time</th><th>Bin</th><th>Code</th><th>Detected</th><th>Device</th></tr></thead>
+            <tbody id="sensorsBody"></tbody>
+          </table></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script type="module" src="firebase.js"></script>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

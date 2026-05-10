@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BatteryLoop · Sign In</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-body">
+  <button id="themeToggle" class="theme-toggle" title="Toggle theme">🌙</button>
+
+  <div class="auth-card">
+    <div class="brand">
+      <div class="logo">🔋</div>
+      <h1>BatteryLoop</h1>
+      <p class="tagline">Recycle batteries · Earn rewards</p>
+    </div>
+
+    <!-- Already signed-in panel -->
+    <div id="alreadyPanel" class="hidden" style="margin: 16px 0;">
+      <div style="background:var(--surface-2); padding:12px 14px; border-radius:10px; margin-bottom:10px; font-size:14px;">
+        Signed in as <b id="signedInAs">…</b>
+      </div>
+      <button id="continueBtn" class="btn btn-primary btn-block">Continue</button>
+      <button id="signOutBtn" class="btn btn-link btn-block" style="margin-top:6px;">Sign out & switch account</button>
+    </div>
+
+    <!-- Role selector -->
+    <div class="role-toggle">
+      <button class="role active" data-role="user">👤 User</button>
+      <button class="role" data-role="admin">🛡️ Admin</button>
+    </div>
+
+    <div id="adminCodeBox" class="hidden" style="margin-bottom:8px;">
+      <label>Admin invite code</label>
+      <input id="adminCode" type="password" placeholder="Enter the code shared by your owner" />
+      <button id="submitAdminCode" class="btn btn-primary btn-block hidden" style="margin-top:8px;">
+        Unlock Admin Access
+      </button>
+      <small class="muted">Required only when signing in as Admin.</small>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="google">Google</button>
+      <button class="tab" data-tab="phone">Phone OTP</button>
+    </div>
+
+    <!-- Google -->
+    <section id="googleTab" class="tab-panel active">
+      <button id="googleSignIn" class="btn btn-primary btn-block">
+        <span class="g-icon">G</span> Continue with Google
+      </button>
+    </section>
+
+    <!-- Phone -->
+    <section id="phoneTab" class="tab-panel">
+      <div id="phoneStep">
+        <label>Phone number</label>
+        <input id="phoneInput" type="tel" placeholder="+91 9876543210" />
+        <div id="recaptcha-container"></div>
+        <button id="sendOtpBtn" class="btn btn-primary btn-block">Send OTP</button>
+      </div>
+
+      <div id="otpStep" class="hidden">
+        <label>Enter 6-digit OTP</label>
+        <input id="otpInput" type="text" maxlength="6" placeholder="123456" />
+        <button id="verifyOtpBtn" class="btn btn-primary btn-block">Verify & Sign In</button>
+        <button id="resendBtn" class="btn btn-link">Resend / change number</button>
+      </div>
+    </section>
+
+    <p class="legal">By signing in you agree to our eco-friendly mission ♻️</p>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Firebase SDKs -->
+  <script type="module" src="firebase.js"></script>
+  <script type="module" src="auth.js"></script>
+</body>
+</html>
